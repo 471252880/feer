@@ -26,20 +26,6 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: 82.22.99.17
-- name: 🇧🇬 BG 03 - xiaohe
-  type: vless
-  server: 104.16.82.253
-  port: 2087
-  uuid: d21d1bf2-206a-41c6-a40c-49bdd1f6f3be
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: net-bridge-c9d0c4-gw.prod-relay-3c3937.workers.dev
-  network: ws
-  ws-opts:
-    path: /c216a10ece89acba?ed=2560
-    headers:
-      Host: net-bridge-c9d0c4-gw.prod-relay-3c3937.workers.dev
 proxy-groups:
 - name: PROXIES
   type: select
@@ -47,7 +33,6 @@ proxy-groups:
   - AUTO
   - 🇧🇬 BG 01 - xiaohe
   - 🇧🇬 BG 02 - xiaohe
-  - 🇧🇬 BG 03 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.google.com/generate_204
@@ -55,6 +40,5 @@ proxy-groups:
   proxies:
   - 🇧🇬 BG 01 - xiaohe
   - 🇧🇬 BG 02 - xiaohe
-  - 🇧🇬 BG 03 - xiaohe
 rules:
 - MATCH,PROXIES
